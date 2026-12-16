@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.next/
+coverage/
+*.tgz
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+localapi.config.json
+localapi.keys.json
+.localapi/
+benchmark-output/
+test-results/
+playwright-report/
+.DS_Store

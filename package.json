@@ -1,0 +1,40 @@
+{
+  "name": "localapi",
+  "version": "0.1.0",
+  "description": "Connect locally hosted AI models to your apps with one self-hosted API URL and key.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "localapi": "./dist/cli.js"
+  },
+  "engines": {
+    "node": "^22.15.0 || ^24.0.0"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "format": "prettier --write . --ignore-unknown",
+    "format:check": "prettier --check . --ignore-unknown",
+    "lint": "eslint src test scripts examples --max-warnings 0",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "test:core": "npm run build && node --test test/core.test.mjs",
+    "test:package": "node scripts/package-smoke.mjs",
+    "test:secrets": "node scripts/check-secrets.mjs",
+    "example:build": "npm --prefix examples/nextjs run build",
+    "benchmark": "node scripts/benchmark.mjs",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "eslint": "9.39.1",
+    "openai": "7.76.0",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.76.0"
+  }
+}

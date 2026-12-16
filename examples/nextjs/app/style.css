@@ -1,0 +1,94 @@
+:root {
+  color-scheme: dark;
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+  background: #101114;
+  color: #f5f4f8;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+main {
+  width: min(42rem, 100%);
+  margin: clamp(2rem, 10vh, 7rem) auto;
+  padding: 0 1.25rem;
+}
+.badge {
+  color: #b4a1f4;
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+}
+h1 {
+  font-size: clamp(3rem, 9vw, 5rem);
+  line-height: 1.04;
+  letter-spacing: -0.07em;
+  margin: 0.4rem 0 1rem;
+}
+.intro {
+  color: #b7b6c1;
+  margin-bottom: 2rem;
+}
+label {
+  display: block;
+  font-weight: 650;
+  margin-bottom: 0.6rem;
+}
+textarea,
+section {
+  width: 100%;
+  border: 1px solid #383841;
+  border-radius: 0.9rem;
+  background: #1a1b20;
+  padding: 1rem;
+}
+textarea {
+  min-height: 8rem;
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+}
+.actions {
+  display: flex;
+  gap: 0.65rem;
+  margin: 1rem 0 1.5rem;
+}
+button {
+  border: 0;
+  border-radius: 0.6rem;
+  background: #c6b7ff;
+  color: #181121;
+  font: inherit;
+  font-weight: 650;
+  padding: 0.55rem 0.95rem;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.stop {
+  color: inherit;
+  background: #393846;
+}
+h2 {
+  font-size: 0.85rem;
+  margin: 0;
+  color: #c6b7ff;
+}
+.response {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-bottom: 0;
+}
+.error {
+  color: #ffb4ad;
+}
+:focus-visible {
+  outline: 2px solid #d6cbff;
+  outline-offset: 3px;
+}

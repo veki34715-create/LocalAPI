@@ -1,0 +1,18 @@
+{
+  "name": "localapi-next-demo",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "node run-next.mjs dev --hostname 127.0.0.1",
+    "build": "node run-next.mjs build --webpack",
+    "start": "node run-next.mjs start --hostname 127.0.0.1"
+  },
+  "dependencies": {
+    "next": "16.5.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

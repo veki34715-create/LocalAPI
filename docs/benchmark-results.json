@@ -1,0 +1,1127 @@
+{
+  "results": [
+    {
+      "workload": "automated deterministic localhost fixture; serial warm requests; no browser timing",
+      "environment": {
+        "node": "v24.24.0",
+        "platform": "linux",
+        "kernel": "6.18.64",
+        "arch": "x64",
+        "cpu": "AMD EPYC 9V74 80-Core Processor"
+      },
+      "firstProcessStartupMs": 81.704,
+      "freshConfigStartup": {
+        "n": 5,
+        "medianMs": 78.888,
+        "minMs": 68.942,
+        "maxMs": 81.704
+      },
+      "restartStartup": {
+        "n": 5,
+        "medianMs": 69.824,
+        "minMs": 61.698,
+        "maxMs": 79.233
+      },
+      "cleanSetup": {
+        "n": 5,
+        "medianMs": 108.433,
+        "minMs": 96.892,
+        "maxMs": 170.654
+      },
+      "cleanToNextFirstContent": {
+        "n": 5,
+        "medianMs": 690.651,
+        "minMs": 612.839,
+        "maxMs": 833.986
+      },
+      "cleanToNextComplete": {
+        "n": 5,
+        "medianMs": 690.902,
+        "minMs": 613.028,
+        "maxMs": 834.316
+      },
+      "records": [
+        {
+          "setupMs": 108.433,
+          "startupMs": 81.704,
+          "gatewayJsonResponseMs": 7.473,
+          "appStartupMs": 371.836,
+          "appResult": {
+            "firstMs": 75.838,
+            "completeMs": 76.756
+          },
+          "appAnswerFromCleanMs": 640.557,
+          "appFirstContentFromCleanMs": 639.468
+        },
+        {
+          "setupMs": 170.654,
+          "startupMs": 72.517,
+          "gatewayJsonResponseMs": 5.541,
+          "appStartupMs": 427.474,
+          "appResult": {
+            "firstMs": 69.139,
+            "completeMs": 69.386
+          },
+          "appAnswerFromCleanMs": 740.945,
+          "appFirstContentFromCleanMs": 740.669
+        },
+        {
+          "setupMs": 96.892,
+          "startupMs": 78.888,
+          "gatewayJsonResponseMs": 9.091,
+          "appStartupMs": 430.837,
+          "appResult": {
+            "firstMs": 83.249,
+            "completeMs": 83.47
+          },
+          "appAnswerFromCleanMs": 690.902,
+          "appFirstContentFromCleanMs": 690.651
+        },
+        {
+          "setupMs": 126.324,
+          "startupMs": 81.311,
+          "gatewayJsonResponseMs": 6.153,
+          "appStartupMs": 541.094,
+          "appResult": {
+            "firstMs": 84.456,
+            "completeMs": 84.778
+          },
+          "appAnswerFromCleanMs": 834.316,
+          "appFirstContentFromCleanMs": 833.986
+        },
+        {
+          "setupMs": 105.47,
+          "startupMs": 68.942,
+          "gatewayJsonResponseMs": 4.89,
+          "appStartupMs": 383.671,
+          "appResult": {
+            "firstMs": 53.887,
+            "completeMs": 54.07
+          },
+          "appAnswerFromCleanMs": 613.028,
+          "appFirstContentFromCleanMs": 612.839
+        }
+      ],
+      "json": {
+        "direct": {
+          "n": 30,
+          "medianMs": 0.634,
+          "minMs": 0.492,
+          "maxMs": 0.924,
+          "p95Ms": 0.892
+        },
+        "gateway": {
+          "n": 30,
+          "medianMs": 1.813,
+          "minMs": 1.395,
+          "maxMs": 6.125,
+          "p95Ms": 3.698
+        },
+        "pairedOverhead": {
+          "n": 30,
+          "medianMs": 1.197,
+          "minMs": 0.714,
+          "maxMs": 5.263,
+          "p95Ms": 3.07
+        },
+        "pairs": [
+          {
+            "directMs": 0.639,
+            "gatewayMs": 3.212
+          },
+          {
+            "directMs": 0.628,
+            "gatewayMs": 3.698
+          },
+          {
+            "directMs": 0.862,
+            "gatewayMs": 6.125
+          },
+          {
+            "directMs": 0.924,
+            "gatewayMs": 3.556
+          },
+          {
+            "directMs": 0.61,
+            "gatewayMs": 2.698
+          },
+          {
+            "directMs": 0.648,
+            "gatewayMs": 3.376
+          },
+          {
+            "directMs": 0.595,
+            "gatewayMs": 2.5
+          },
+          {
+            "directMs": 0.734,
+            "gatewayMs": 2.008
+          },
+          {
+            "directMs": 0.591,
+            "gatewayMs": 1.729
+          },
+          {
+            "directMs": 0.674,
+            "gatewayMs": 1.737
+          },
+          {
+            "directMs": 0.57,
+            "gatewayMs": 1.631
+          },
+          {
+            "directMs": 0.553,
+            "gatewayMs": 1.932
+          },
+          {
+            "directMs": 0.492,
+            "gatewayMs": 1.395
+          },
+          {
+            "directMs": 0.551,
+            "gatewayMs": 1.511
+          },
+          {
+            "directMs": 0.593,
+            "gatewayMs": 1.491
+          },
+          {
+            "directMs": 0.701,
+            "gatewayMs": 1.415
+          },
+          {
+            "directMs": 0.797,
+            "gatewayMs": 1.686
+          },
+          {
+            "directMs": 0.698,
+            "gatewayMs": 3.362
+          },
+          {
+            "directMs": 0.63,
+            "gatewayMs": 1.863
+          },
+          {
+            "directMs": 0.59,
+            "gatewayMs": 1.75
+          },
+          {
+            "directMs": 0.525,
+            "gatewayMs": 1.475
+          },
+          {
+            "directMs": 0.564,
+            "gatewayMs": 1.521
+          },
+          {
+            "directMs": 0.675,
+            "gatewayMs": 1.762
+          },
+          {
+            "directMs": 0.555,
+            "gatewayMs": 1.64
+          },
+          {
+            "directMs": 0.499,
+            "gatewayMs": 1.395
+          },
+          {
+            "directMs": 0.706,
+            "gatewayMs": 1.542
+          },
+          {
+            "directMs": 0.637,
+            "gatewayMs": 3.398
+          },
+          {
+            "directMs": 0.892,
+            "gatewayMs": 3.142
+          },
+          {
+            "directMs": 0.662,
+            "gatewayMs": 2.36
+          },
+          {
+            "directMs": 0.89,
+            "gatewayMs": 2.193
+          }
+        ]
+      },
+      "diagnosis": {
+        "wrongAppKey": {
+          "status": 401,
+          "httpCode": "UNAUTHORIZED",
+          "diagnostic": {
+            "exit": 3,
+            "code": "GATEWAY_AUTH",
+            "ms": 86.312
+          },
+          "recoveryVerifier": {
+            "exit": 0,
+            "code": null,
+            "ms": 86.759
+          }
+        },
+        "wrongAlias": {
+          "status": 404,
+          "httpCode": "MODEL_NOT_FOUND",
+          "diagnostic": {
+            "exit": 3,
+            "code": "ALIAS_UNKNOWN",
+            "ms": 83.643
+          },
+          "recoveryVerifier": {
+            "exit": 0,
+            "code": null,
+            "ms": 76.113
+          }
+        },
+        "wrongUpstream": {
+          "status": 502,
+          "httpCode": "UPSTREAM_UNREACHABLE",
+          "diagnostic": {
+            "exit": 4,
+            "code": "UPSTREAM_UNREACHABLE",
+            "ms": 89.579
+          },
+          "recoveryWithRestartMs": 191.544,
+          "recoveryVerifier": {
+            "exit": 0,
+            "code": null,
+            "ms": 102.064
+          }
+        }
+      },
+      "stream": {
+        "firstContentDirect": {
+          "n": 30,
+          "medianMs": 3.78,
+          "minMs": 2.55,
+          "maxMs": 10.271,
+          "p95Ms": 9.825
+        },
+        "firstContentGateway": {
+          "n": 30,
+          "medianMs": 5.515,
+          "minMs": 3.825,
+          "maxMs": 16.18,
+          "p95Ms": 13.086
+        },
+        "directSamples": [
+          {
+            "firstMs": 10.271,
+            "completeMs": 10.397
+          },
+          {
+            "firstMs": 9.825,
+            "completeMs": 9.907
+          },
+          {
+            "firstMs": 6.99,
+            "completeMs": 7.124
+          },
+          {
+            "firstMs": 5.699,
+            "completeMs": 5.782
+          },
+          {
+            "firstMs": 3.866,
+            "completeMs": 3.92
+          },
+          {
+            "firstMs": 4.68,
+            "completeMs": 4.738
+          },
+          {
+            "firstMs": 3.83,
+            "completeMs": 3.931
+          },
+          {
+            "firstMs": 4.775,
+            "completeMs": 4.831
+          },
+          {
+            "firstMs": 3.92,
+            "completeMs": 3.972
+          },
+          {
+            "firstMs": 3.821,
+            "completeMs": 3.873
+          },
+          {
+            "firstMs": 3.032,
+            "completeMs": 3.101
+          },
+          {
+            "firstMs": 3.967,
+            "completeMs": 4.03
+          },
+          {
+            "firstMs": 2.873,
+            "completeMs": 2.947
+          },
+          {
+            "firstMs": 3.981,
+            "completeMs": 4.041
+          },
+          {
+            "firstMs": 2.795,
+            "completeMs": 2.85
+          },
+          {
+            "firstMs": 4.706,
+            "completeMs": 4.778
+          },
+          {
+            "firstMs": 3.403,
+            "completeMs": 3.478
+          },
+          {
+            "firstMs": 3.739,
+            "completeMs": 3.792
+          },
+          {
+            "firstMs": 2.84,
+            "completeMs": 2.895
+          },
+          {
+            "firstMs": 3.381,
+            "completeMs": 3.436
+          },
+          {
+            "firstMs": 2.724,
+            "completeMs": 2.775
+          },
+          {
+            "firstMs": 3.43,
+            "completeMs": 3.513
+          },
+          {
+            "firstMs": 2.722,
+            "completeMs": 2.774
+          },
+          {
+            "firstMs": 3.896,
+            "completeMs": 3.998
+          },
+          {
+            "firstMs": 3.222,
+            "completeMs": 3.279
+          },
+          {
+            "firstMs": 3.535,
+            "completeMs": 3.59
+          },
+          {
+            "firstMs": 5.443,
+            "completeMs": 5.505
+          },
+          {
+            "firstMs": 3.612,
+            "completeMs": 3.688
+          },
+          {
+            "firstMs": 2.55,
+            "completeMs": 2.598
+          },
+          {
+            "firstMs": 3.225,
+            "completeMs": 3.274
+          }
+        ],
+        "gatewaySamples": [
+          {
+            "firstMs": 16.18,
+            "completeMs": 16.344
+          },
+          {
+            "firstMs": 13.086,
+            "completeMs": 13.258
+          },
+          {
+            "firstMs": 12.71,
+            "completeMs": 16.491
+          },
+          {
+            "firstMs": 9.915,
+            "completeMs": 10.372
+          },
+          {
+            "firstMs": 8.639,
+            "completeMs": 8.724
+          },
+          {
+            "firstMs": 7.599,
+            "completeMs": 7.737
+          },
+          {
+            "firstMs": 7.743,
+            "completeMs": 7.824
+          },
+          {
+            "firstMs": 6.213,
+            "completeMs": 6.288
+          },
+          {
+            "firstMs": 5.955,
+            "completeMs": 6.014
+          },
+          {
+            "firstMs": 5.023,
+            "completeMs": 5.08
+          },
+          {
+            "firstMs": 5.081,
+            "completeMs": 5.134
+          },
+          {
+            "firstMs": 5.111,
+            "completeMs": 5.219
+          },
+          {
+            "firstMs": 5.971,
+            "completeMs": 6.042
+          },
+          {
+            "firstMs": 5.541,
+            "completeMs": 5.61
+          },
+          {
+            "firstMs": 6.446,
+            "completeMs": 6.538
+          },
+          {
+            "firstMs": 5.182,
+            "completeMs": 5.338
+          },
+          {
+            "firstMs": 5.402,
+            "completeMs": 5.462
+          },
+          {
+            "firstMs": 4.55,
+            "completeMs": 4.605
+          },
+          {
+            "firstMs": 5.411,
+            "completeMs": 5.466
+          },
+          {
+            "firstMs": 5.344,
+            "completeMs": 5.399
+          },
+          {
+            "firstMs": 6.332,
+            "completeMs": 6.393
+          },
+          {
+            "firstMs": 4.978,
+            "completeMs": 5.034
+          },
+          {
+            "firstMs": 5.519,
+            "completeMs": 5.578
+          },
+          {
+            "firstMs": 4.687,
+            "completeMs": 4.756
+          },
+          {
+            "firstMs": 5.106,
+            "completeMs": 5.264
+          },
+          {
+            "firstMs": 3.825,
+            "completeMs": 3.884
+          },
+          {
+            "firstMs": 6.846,
+            "completeMs": 6.909
+          },
+          {
+            "firstMs": 4.493,
+            "completeMs": 4.55
+          },
+          {
+            "firstMs": 5.511,
+            "completeMs": 5.565
+          },
+          {
+            "firstMs": 4.601,
+            "completeMs": 4.656
+          }
+        ]
+      },
+      "notMeasured": [
+        "real model inference",
+        "browser rendering timing",
+        "competitor performance",
+        "installation time"
+      ]
+    },
+    {
+      "workload": "automated deterministic localhost fixture; serial warm requests; no browser timing",
+      "environment": {
+        "node": "v24.24.0",
+        "platform": "linux",
+        "kernel": "6.18.64",
+        "arch": "x64",
+        "cpu": "AMD EPYC 9V74 80-Core Processor"
+      },
+      "firstProcessStartupMs": 71.914,
+      "freshConfigStartup": {
+        "n": 5,
+        "medianMs": 73.91,
+        "minMs": 66.407,
+        "maxMs": 76.721
+      },
+      "restartStartup": {
+        "n": 5,
+        "medianMs": 72.517,
+        "minMs": 67.185,
+        "maxMs": 74.287
+      },
+      "cleanSetup": {
+        "n": 5,
+        "medianMs": 92.866,
+        "minMs": 88.599,
+        "maxMs": 146.205
+      },
+      "cleanToNextFirstContent": {
+        "n": 5,
+        "medianMs": 598.443,
+        "minMs": 593.768,
+        "maxMs": 655.308
+      },
+      "cleanToNextComplete": {
+        "n": 5,
+        "medianMs": 598.633,
+        "minMs": 594.539,
+        "maxMs": 655.51
+      },
+      "records": [
+        {
+          "setupMs": 89.471,
+          "startupMs": 71.914,
+          "gatewayJsonResponseMs": 4.566,
+          "appStartupMs": 376.399,
+          "appResult": {
+            "firstMs": 55.017,
+            "completeMs": 55.67
+          },
+          "appAnswerFromCleanMs": 594.539,
+          "appFirstContentFromCleanMs": 593.768
+        },
+        {
+          "setupMs": 105.889,
+          "startupMs": 66.407,
+          "gatewayJsonResponseMs": 4.664,
+          "appStartupMs": 383.652,
+          "appResult": {
+            "firstMs": 50.777,
+            "completeMs": 51.011
+          },
+          "appAnswerFromCleanMs": 607.61,
+          "appFirstContentFromCleanMs": 607.353
+        },
+        {
+          "setupMs": 92.866,
+          "startupMs": 73.91,
+          "gatewayJsonResponseMs": 4.719,
+          "appStartupMs": 371.555,
+          "appResult": {
+            "firstMs": 55.536,
+            "completeMs": 55.826
+          },
+          "appAnswerFromCleanMs": 594.82,
+          "appFirstContentFromCleanMs": 594.52
+        },
+        {
+          "setupMs": 88.599,
+          "startupMs": 76.281,
+          "gatewayJsonResponseMs": 4.665,
+          "appStartupMs": 381.237,
+          "appResult": {
+            "firstMs": 51.356,
+            "completeMs": 51.54
+          },
+          "appAnswerFromCleanMs": 598.633,
+          "appFirstContentFromCleanMs": 598.443
+        },
+        {
+          "setupMs": 146.205,
+          "startupMs": 76.721,
+          "gatewayJsonResponseMs": 4.918,
+          "appStartupMs": 377.852,
+          "appResult": {
+            "firstMs": 53.617,
+            "completeMs": 53.813
+          },
+          "appAnswerFromCleanMs": 655.51,
+          "appFirstContentFromCleanMs": 655.308
+        }
+      ],
+      "json": {
+        "direct": {
+          "n": 30,
+          "medianMs": 0.657,
+          "minMs": 0.491,
+          "maxMs": 1.289,
+          "p95Ms": 0.897
+        },
+        "gateway": {
+          "n": 30,
+          "medianMs": 2.383,
+          "minMs": 1.343,
+          "maxMs": 5.59,
+          "p95Ms": 4.386
+        },
+        "pairedOverhead": {
+          "n": 30,
+          "medianMs": 1.597,
+          "minMs": 0.482,
+          "maxMs": 4.966,
+          "p95Ms": 3.796
+        },
+        "pairs": [
+          {
+            "directMs": 0.636,
+            "gatewayMs": 2.811
+          },
+          {
+            "directMs": 0.835,
+            "gatewayMs": 2.999
+          },
+          {
+            "directMs": 0.876,
+            "gatewayMs": 2.811
+          },
+          {
+            "directMs": 0.682,
+            "gatewayMs": 3.076
+          },
+          {
+            "directMs": 0.676,
+            "gatewayMs": 3.163
+          },
+          {
+            "directMs": 0.686,
+            "gatewayMs": 2.874
+          },
+          {
+            "directMs": 0.526,
+            "gatewayMs": 2.886
+          },
+          {
+            "directMs": 0.647,
+            "gatewayMs": 2.554
+          },
+          {
+            "directMs": 0.624,
+            "gatewayMs": 5.59
+          },
+          {
+            "directMs": 0.667,
+            "gatewayMs": 1.71
+          },
+          {
+            "directMs": 0.765,
+            "gatewayMs": 2.265
+          },
+          {
+            "directMs": 0.609,
+            "gatewayMs": 2.513
+          },
+          {
+            "directMs": 0.562,
+            "gatewayMs": 1.74
+          },
+          {
+            "directMs": 0.897,
+            "gatewayMs": 1.831
+          },
+          {
+            "directMs": 0.67,
+            "gatewayMs": 1.74
+          },
+          {
+            "directMs": 0.788,
+            "gatewayMs": 2.031
+          },
+          {
+            "directMs": 0.751,
+            "gatewayMs": 1.741
+          },
+          {
+            "directMs": 0.808,
+            "gatewayMs": 2.502
+          },
+          {
+            "directMs": 1.289,
+            "gatewayMs": 1.771
+          },
+          {
+            "directMs": 0.57,
+            "gatewayMs": 1.753
+          },
+          {
+            "directMs": 0.559,
+            "gatewayMs": 1.797
+          },
+          {
+            "directMs": 0.59,
+            "gatewayMs": 4.386
+          },
+          {
+            "directMs": 0.564,
+            "gatewayMs": 1.555
+          },
+          {
+            "directMs": 0.508,
+            "gatewayMs": 1.484
+          },
+          {
+            "directMs": 0.518,
+            "gatewayMs": 1.343
+          },
+          {
+            "directMs": 0.642,
+            "gatewayMs": 3.512
+          },
+          {
+            "directMs": 0.681,
+            "gatewayMs": 2.583
+          },
+          {
+            "directMs": 0.578,
+            "gatewayMs": 1.449
+          },
+          {
+            "directMs": 0.491,
+            "gatewayMs": 1.787
+          },
+          {
+            "directMs": 0.803,
+            "gatewayMs": 3.47
+          }
+        ]
+      },
+      "diagnosis": {
+        "wrongAppKey": {
+          "status": 401,
+          "httpCode": "UNAUTHORIZED",
+          "diagnostic": {
+            "exit": 3,
+            "code": "GATEWAY_AUTH",
+            "ms": 88.858
+          },
+          "recoveryVerifier": {
+            "exit": 0,
+            "code": null,
+            "ms": 92.052
+          }
+        },
+        "wrongAlias": {
+          "status": 404,
+          "httpCode": "MODEL_NOT_FOUND",
+          "diagnostic": {
+            "exit": 3,
+            "code": "ALIAS_UNKNOWN",
+            "ms": 96.036
+          },
+          "recoveryVerifier": {
+            "exit": 0,
+            "code": null,
+            "ms": 84.567
+          }
+        },
+        "wrongUpstream": {
+          "status": 502,
+          "httpCode": "UPSTREAM_UNREACHABLE",
+          "diagnostic": {
+            "exit": 4,
+            "code": "UPSTREAM_UNREACHABLE",
+            "ms": 131.117
+          },
+          "recoveryWithRestartMs": 178.468,
+          "recoveryVerifier": {
+            "exit": 0,
+            "code": null,
+            "ms": 99.376
+          }
+        }
+      },
+      "stream": {
+        "firstContentDirect": {
+          "n": 30,
+          "medianMs": 3.56,
+          "minMs": 2.503,
+          "maxMs": 9.146,
+          "p95Ms": 6.304
+        },
+        "firstContentGateway": {
+          "n": 30,
+          "medianMs": 5.006,
+          "minMs": 3.881,
+          "maxMs": 16.463,
+          "p95Ms": 14.275
+        },
+        "directSamples": [
+          {
+            "firstMs": 6.304,
+            "completeMs": 6.409
+          },
+          {
+            "firstMs": 9.146,
+            "completeMs": 9.288
+          },
+          {
+            "firstMs": 5.712,
+            "completeMs": 5.794
+          },
+          {
+            "firstMs": 5.307,
+            "completeMs": 5.389
+          },
+          {
+            "firstMs": 4.14,
+            "completeMs": 4.195
+          },
+          {
+            "firstMs": 4.328,
+            "completeMs": 4.411
+          },
+          {
+            "firstMs": 4.074,
+            "completeMs": 4.128
+          },
+          {
+            "firstMs": 4.912,
+            "completeMs": 4.967
+          },
+          {
+            "firstMs": 4.198,
+            "completeMs": 4.252
+          },
+          {
+            "firstMs": 3.838,
+            "completeMs": 3.913
+          },
+          {
+            "firstMs": 2.503,
+            "completeMs": 2.554
+          },
+          {
+            "firstMs": 3.506,
+            "completeMs": 3.556
+          },
+          {
+            "firstMs": 2.646,
+            "completeMs": 2.697
+          },
+          {
+            "firstMs": 4.293,
+            "completeMs": 4.352
+          },
+          {
+            "firstMs": 2.776,
+            "completeMs": 2.83
+          },
+          {
+            "firstMs": 3.782,
+            "completeMs": 3.834
+          },
+          {
+            "firstMs": 3.121,
+            "completeMs": 3.172
+          },
+          {
+            "firstMs": 3.969,
+            "completeMs": 4.021
+          },
+          {
+            "firstMs": 2.93,
+            "completeMs": 2.978
+          },
+          {
+            "firstMs": 3.665,
+            "completeMs": 3.718
+          },
+          {
+            "firstMs": 3.057,
+            "completeMs": 3.106
+          },
+          {
+            "firstMs": 3.428,
+            "completeMs": 3.477
+          },
+          {
+            "firstMs": 3.015,
+            "completeMs": 3.102
+          },
+          {
+            "firstMs": 3.141,
+            "completeMs": 3.316
+          },
+          {
+            "firstMs": 2.654,
+            "completeMs": 2.701
+          },
+          {
+            "firstMs": 2.761,
+            "completeMs": 2.814
+          },
+          {
+            "firstMs": 2.855,
+            "completeMs": 2.901
+          },
+          {
+            "firstMs": 3.613,
+            "completeMs": 3.663
+          },
+          {
+            "firstMs": 2.649,
+            "completeMs": 2.696
+          },
+          {
+            "firstMs": 2.898,
+            "completeMs": 2.947
+          }
+        ],
+        "gatewaySamples": [
+          {
+            "firstMs": 14.275,
+            "completeMs": 14.5
+          },
+          {
+            "firstMs": 16.463,
+            "completeMs": 16.627
+          },
+          {
+            "firstMs": 8.984,
+            "completeMs": 9.156
+          },
+          {
+            "firstMs": 7.611,
+            "completeMs": 7.698
+          },
+          {
+            "firstMs": 6.44,
+            "completeMs": 6.496
+          },
+          {
+            "firstMs": 5.37,
+            "completeMs": 5.472
+          },
+          {
+            "firstMs": 6.865,
+            "completeMs": 6.921
+          },
+          {
+            "firstMs": 5.664,
+            "completeMs": 5.741
+          },
+          {
+            "firstMs": 5.897,
+            "completeMs": 5.98
+          },
+          {
+            "firstMs": 5.346,
+            "completeMs": 5.435
+          },
+          {
+            "firstMs": 4.739,
+            "completeMs": 4.789
+          },
+          {
+            "firstMs": 4.005,
+            "completeMs": 4.054
+          },
+          {
+            "firstMs": 5.594,
+            "completeMs": 5.666
+          },
+          {
+            "firstMs": 4.322,
+            "completeMs": 4.415
+          },
+          {
+            "firstMs": 5.116,
+            "completeMs": 5.204
+          },
+          {
+            "firstMs": 4.438,
+            "completeMs": 4.492
+          },
+          {
+            "firstMs": 5.209,
+            "completeMs": 5.27
+          },
+          {
+            "firstMs": 4.395,
+            "completeMs": 4.478
+          },
+          {
+            "firstMs": 4.476,
+            "completeMs": 4.527
+          },
+          {
+            "firstMs": 4.182,
+            "completeMs": 4.234
+          },
+          {
+            "firstMs": 4.839,
+            "completeMs": 4.895
+          },
+          {
+            "firstMs": 3.976,
+            "completeMs": 4.029
+          },
+          {
+            "firstMs": 4.891,
+            "completeMs": 4.942
+          },
+          {
+            "firstMs": 4.357,
+            "completeMs": 4.437
+          },
+          {
+            "firstMs": 4.298,
+            "completeMs": 4.348
+          },
+          {
+            "firstMs": 5.439,
+            "completeMs": 5.518
+          },
+          {
+            "firstMs": 4.915,
+            "completeMs": 4.97
+          },
+          {
+            "firstMs": 5.097,
+            "completeMs": 5.15
+          },
+          {
+            "firstMs": 3.949,
+            "completeMs": 3.997
+          },
+          {
+            "firstMs": 3.881,
+            "completeMs": 3.94
+          }
+        ]
+      },
+      "notMeasured": [
+        "real model inference",
+        "browser rendering timing",
+        "competitor performance",
+        "installation time"
+      ]
+    }
+  ],
+  "competitorReadiness": {
+    "package": "litellm[proxy] 1.113.5",
+    "result": "not measured",
+    "cause": "Local loopback readiness check timed out after 15 seconds; trial stopped."
+  }
+}
