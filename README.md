@@ -44,14 +44,27 @@ Use the exact tag from `ollama list`. This is an example of a [downloadable Olla
 
 ### 3. Configure and start the gateway
 
-From the checkout root:
+In the terminal you used to build the project, stay in the LocalAPI folder. Run **setup first**:
 
 ```sh
 node -- dist/cli.js setup --config .localapi/config.json --app-env examples/nextjs/.env.local
+```
+
+If setup detects Ollama, this is what to enter:
+
+1. **`Use detected Ollama? (yes/no) [yes]:`** Press **Enter** (or type `yes`) to use Ollama.
+2. **`Upstream base URL [http://127.0.0.1:11434/v1]:`** Press **Enter** to accept the default if Ollama is running on its normal port. You do not need to type the URL again. If you changed the port or use another runtime, enter its actual API base URL, including `/v1` when needed.
+3. **`Model ID:`** If setup lists several models, type the exact ID of a downloaded local one, such as `qwen2.5:1.5b`. If it offers your model in brackets, press **Enter** to accept it. If no models are listed and you have not downloaded one, leave the question open, run `ollama pull qwen2.5:1.5b` in another terminal, then return and type `qwen2.5:1.5b`.
+
+Text in brackets is a suggested default, not something you have to type. If more than one runtime is detected, select the one you actually started. Setup sends a small text request to verify the model and writes the gateway config to `.localapi/config.json` and the app settings to `examples/nextjs/.env.local`. Both files are ignored by Git. The app key stays in that private environment file; you do not need to copy it into the browser.
+
+Wait for **`Verified text inference through the selected runtime.`** and for your shell prompt to return. Then start the gateway in that same terminal:
+
+```sh
 node -- dist/cli.js start --config .localapi/config.json
 ```
 
-Setup checks the known local endpoints, lets you choose a runtime and model, and sends a small text request to verify inference. If discovery cannot list your model, type its exact ID. Setup writes the gateway configuration to `.localapi/config.json` and the generated app key, base URL, and alias to `examples/nextjs/.env.local`. Both paths are ignored by Git. Leave the gateway running.
+When you see **`LocalAPI listening:`**, leave that terminal running. Open a second terminal or tab for the app in Step 4. Do not stop or replace the gateway process.
 
 For the Ollama example above, a non-interactive alternative to the setup command is:
 
@@ -63,11 +76,13 @@ Run **one** setup command, not both. For a manually configured runtime use `--pr
 
 ### 4. Start the app and verify a reply
 
-Open another terminal in the checkout root:
+Start the app in a **second** terminal or tab. If the new terminal opened outside the project, first use `cd` with the path to your own cloned LocalAPI folder. You are in the right folder when it contains `package.json` and `examples/nextjs`.
 
 ```sh
 npm --prefix examples/nextjs run dev
 ```
+
+Keep both terminals running: one for LocalAPI and one for Next.js.
 
 Open [http://127.0.0.1:3000](http://127.0.0.1:3000), type **Say hello.**, and click **Send**. Use the numeric loopback URL, not `localhost`. The app should display a streamed reply. This demo is for local development only; never expose it publicly.
 
