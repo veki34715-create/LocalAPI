@@ -74,6 +74,26 @@ node -- dist/cli.js setup --config .localapi/config.json --non-interactive --pro
 
 Run **one** setup command, not both. For a manually configured runtime use `--provider custom --upstream "http://127.0.0.1:8080/v1" --model YOUR_MODEL_ID`, substituting your actual API base and model ID. LocalAPI will not switch models or download one for you.
 
+#### If Ollama takes too long to load the model
+
+If setup prints `UPSTREAM_TIMEOUT` and Ollama logs `499` after about one minute while loading the model, LocalAPI stopped waiting before the model was ready. The port can be correct even though the model hasn’t produced a reply.
+
+1. Leave the Ollama server running. In another terminal, ask your downloaded chat model to answer directly. For example, if you already have `qwen2.5:7b`:
+
+   ```sh
+   ollama run qwen2.5:7b "Say hello."
+   ```
+
+2. Wait for actual reply text, then rerun the LocalAPI setup from the checkout root while the model is warm. Replace the model in this command with the exact **NAME** from `ollama list`, not the short value in the **ID** column:
+
+   ```sh
+   node -- dist/cli.js setup --config .localapi/config.json --non-interactive --provider ollama --model qwen2.5:7b --app-env examples/nextjs/.env.local
+   ```
+
+3. If Ollama itself cannot get the larger model to answer, try a smaller downloaded chat model. To try the smaller example, run `ollama pull qwen2.5:1.5b` and then `ollama run qwen2.5:1.5b "Say hello."`. When it answers, substitute `qwen2.5:1.5b` in your setup command. Do not select an embedding-only or cloud model for a local chat test.
+
+Once setup verifies text inference, run the gateway start command from Step 3, then continue below.
+
 ### 4. Start the app and verify a reply
 
 Start the app in a **second** terminal or tab. If the new terminal opened outside the project, first use `cd` with the path to your own cloned LocalAPI folder. You are in the right folder when it contains `package.json` and `examples/nextjs`.
