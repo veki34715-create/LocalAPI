@@ -7,39 +7,102 @@
 
 LocalAPI uses your compute. No cloud AI account, cloud key, hosted control plane, telemetry, automatic model downloads, or cloud fallback. There are no cloud inference fees when using a locally running model; hardware, power, and hosting still cost money. A LocalAPI key is for your gateway only, not OpenAI or the upstream.
 
-## First response in the example app
+## What it does
 
-Use Node.js 22.15+ (22.x) or 24 LTS and npm. From an extracted source checkout:
+LocalAPI sits between your app’s backend and an AI runtime you control. It gives your backend a stable HTTP endpoint and a gateway key, verifies that the upstream model can answer, and maps the public alias `local-chat` to the upstream model ID. It supports text chat and streaming over server-sent events. It does not install a runtime, host models, or send requests to a cloud fallback.
 
-    npm ci
-    npm run build
-    npm --prefix examples/nextjs ci
-    node -- dist/cli.js setup --app-env examples/nextjs/.env.local
-    node -- dist/cli.js start
+- `GET /healthz`: gateway liveness, without credentials or runtime details.
+- `GET /v1/models`: configured public aliases, with a LocalAPI key.
+- `POST /v1/chat/completions`: authenticated text chat, with optional streaming.
 
-Before setup, start one supported runtime and select/load a downloaded model. Setup detects supported default loopback endpoints, asks which to use if more than one answers, and sends a small text request to verify your model. If discovery is unavailable, type the model ID. Never put secrets in command-line arguments. Leave the gateway running. In another terminal, at the checkout root:
+## Quickstart: install and get a response
 
-    npm --prefix examples/nextjs run dev
+You need Git and **Node.js 22.15 or later in the 22.x series, or Node.js 24 LTS**, with npm. Git is optional if you download and extract the source ZIP from GitHub. Nothing needs to be installed globally.
 
-Open [127.0.0.1:3000](http://127.0.0.1:3000), enter **Say hello.**, and click **Send**. The browser renders the streamed answer from its own server route. Use the numeric loopback URL, not localhost. This demo is local development only and must not be deployed publicly.
+### 1. Get the code and build it
 
-**CI fixture / no model download:** In a separate terminal run node test/fixture.mjs. Copy its printed URL. Replace the setup command above with:
+```sh
+git clone https://github.com/veki34715-create/LocalAPI.git
+cd LocalAPI
+npm ci
+npm run build
+npm --prefix examples/nextjs ci
+```
 
-    node -- dist/cli.js setup --config .localapi/config.json --non-interactive --provider custom --upstream "<fixture-url>" --model fixture --app-env examples/nextjs/.env.local
-    node -- dist/cli.js start --config .localapi/config.json
+No AI runtime yet? Skip to [the no-model demo](#try-it-without-downloading-a-model) to verify the app and gateway before installing one.
 
-Use a fresh checkout for this command or choose new config/env paths. The page should render **Fixture says hello.** This is real HTTP across all hops, but the reply is deterministic fixture text, not live inference.
+### 2. Start a local runtime and choose a model
 
-### Install the CLI from a built checkout
+If you already run an OpenAI-compatible runtime, keep it running and note its API base URL and exact model ID. With [Ollama](https://ollama.com/download), for example, start the Ollama app. If you use only its CLI and the server is not running, run `ollama serve` in a separate terminal and leave it open. Then download a local model and check its ID:
 
-    npm pack
-    npm install --global ./localapi-0.1.0.tgz
-    localapi --version
-    localapi --help
+```sh
+ollama pull qwen2.5:1.5b
+ollama list
+```
 
-Then use localapi instead of node -- dist/cli.js. No registry publication is required. The checkout contains the example app; it is not in the CLI tarball.
+Use the exact tag from `ollama list`. This is an example of a [downloadable Ollama model](https://ollama.com/library/qwen2.5:1.5b), not a live compatibility claim. For LM Studio, download and load a local chat model, then start the server from the [Developer tab](https://lmstudio.ai/docs/developer/core/server). The [provider table](#providers) lists default URLs for the other runtimes.
 
-### Integrate an existing app
+### 3. Configure and start the gateway
+
+From the checkout root:
+
+```sh
+node -- dist/cli.js setup --config .localapi/config.json --app-env examples/nextjs/.env.local
+node -- dist/cli.js start --config .localapi/config.json
+```
+
+Setup checks the known local endpoints, lets you choose a runtime and model, and sends a small text request to verify inference. If discovery cannot list your model, type its exact ID. Setup writes the gateway configuration to `.localapi/config.json` and the generated app key, base URL, and alias to `examples/nextjs/.env.local`. Both paths are ignored by Git. Leave the gateway running.
+
+For the Ollama example above, a non-interactive alternative to the setup command is:
+
+```sh
+node -- dist/cli.js setup --config .localapi/config.json --non-interactive --provider ollama --model qwen2.5:1.5b --app-env examples/nextjs/.env.local
+```
+
+Run **one** setup command, not both. For a manually configured runtime use `--provider custom --upstream "http://127.0.0.1:8080/v1" --model YOUR_MODEL_ID`, substituting your actual API base and model ID. LocalAPI will not switch models or download one for you.
+
+### 4. Start the app and verify a reply
+
+Open another terminal in the checkout root:
+
+```sh
+npm --prefix examples/nextjs run dev
+```
+
+Open [http://127.0.0.1:3000](http://127.0.0.1:3000), type **Say hello.**, and click **Send**. Use the numeric loopback URL, not `localhost`. The app should display a streamed reply. This demo is for local development only; never expose it publicly.
+
+To check the same authenticated gateway without a browser, run either of these from the root while the gateway is running:
+
+```sh
+node -- dist/cli.js doctor --app-env examples/nextjs/.env.local
+node --env-file=examples/nextjs/.env.local examples/openai-sdk.mjs --stream
+```
+
+### Try it without downloading a model
+
+After Step 1, use a fresh checkout or fresh config and environment-file paths. In a separate terminal, run `node test/fixture.mjs` and leave it open. It prints a URL ending in `/v1`. Copy that complete URL and substitute it for `FIXTURE_URL` below:
+
+```sh
+node -- dist/cli.js setup --config .localapi/config.json --non-interactive --provider custom --upstream "FIXTURE_URL" --model fixture --app-env examples/nextjs/.env.local
+node -- dist/cli.js start --config .localapi/config.json
+```
+
+Then run Step 4. The example app should display **Fixture says hello.** This exercises the real HTTP and streaming path, but the reply is fixed test data rather than model inference.
+
+### Optional: install the standalone CLI
+
+From the built checkout:
+
+```sh
+npm pack
+npm install --global ./localapi-0.1.0.tgz
+localapi --version
+localapi --help
+```
+
+After that, replace `node -- dist/cli.js` with `localapi` in the commands above. Keep the checkout if you want to run the Next.js example: the CLI tarball does not contain it.
+
+## Integrate an existing app
 
 Set these three variables **on your server**. Setup can write the actual values to a path you select, with --app-env PATH:
 
@@ -71,7 +134,7 @@ For a protected upstream pass --credential-env YOUR_UPSTREAM_TOKEN_VAR, then inj
 
 ## Troubleshooting
 
-Run localapi doctor --app-env PATH (or set the app’s actual three variables without passing a file). This checks gateway reachability, app authorization, and the public alias by making a real chat request through the full path. The file is parsed as text, not executed. A good health response alone does not prove a model works.
+Run `localapi doctor --app-env PATH` (or use `node -- dist/cli.js doctor --app-env PATH` from the checkout, or set the app’s actual three variables without passing a file). This checks gateway reachability, app authorization, and the public alias by making a real chat request through the full path. The file is parsed as text, not executed. A good health response alone does not prove a model works.
 
 | Diagnostic                              | Next action                                                                                                                             |
 | --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
